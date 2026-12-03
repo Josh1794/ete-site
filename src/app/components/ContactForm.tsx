@@ -1,8 +1,16 @@
 'use client';
 
-import { useTransition, type FormEvent } from 'react';
+import { useEffect, useRef, useTransition, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import handler from '../action';
+
+// Today's date as YYYY-MM-DD in the visitor's local time zone.
+function setMinDateToToday(input: HTMLInputElement | null) {
+  if (!input) return;
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  input.min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
 
 function SubmitButton({ pending }: { pending: boolean }) {
   return (
@@ -26,12 +34,13 @@ function SubmitButton({ pending }: { pending: boolean }) {
 
 export function ContactForm() {
   const [pending, startTransition] = useTransition();
-  const today =
-    new Date()
-      .toISOString()
-      .split(
-        'T'
-      )[0];
+  const dateRef = useRef<HTMLInputElement>(null);
+
+  // Past dates are blocked in the visitor's own time zone. This is set in the
+  // browser, not when the page is built, so it is always today's date.
+  useEffect(() => {
+    setMinDateToToday(dateRef.current);
+  }, []);
 
   // Submit with onSubmit, not <form action>: React clears a form after an
   // action runs, even when sending failed, which would wipe the visitor's
@@ -177,9 +186,8 @@ export function ContactForm() {
             type="date"
             id="eventDate"
             name="eventDate"
-            min={
-              today
-            }
+            ref={dateRef}
+            onFocus={(e) => setMinDateToToday(e.currentTarget)}
             className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors"
           />
         </div>

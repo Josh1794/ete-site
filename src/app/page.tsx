@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Carousel } from './components/Carousel';
 import { ContactForm } from './components/ContactForm';
+import { CurrentYear } from './components/CurrentYear';
 import { HeroTitle } from './components/HeroTitle';
 import { ServiceAccordion } from './components/ServiceAccordion';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
@@ -661,7 +662,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-600 text-center md:text-left">
             &copy;{' '}
-            {new Date().getFullYear()}{' '}
+            <CurrentYear />{' '}
             Elizabeth
             Treimanis
             Events.
