@@ -1,12 +1,9 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
 import { Carousel } from './components/Carousel';
-import handler from './action';
+import { ContactForm } from './components/ContactForm';
+import { HeroTitle } from './components/HeroTitle';
 import { ServiceAccordion } from './components/ServiceAccordion';
-import { useFormStatus } from 'react-dom';
-import { toast } from 'sonner';
 import { RainbowButton } from '@/components/magicui/rainbow-button';
 import { Marquee } from '@/components/magicui/marquee';
 import testimoniesData from '../../public/websiteContent/testimonies.json';
@@ -14,55 +11,79 @@ import testimoniesData from '../../public/websiteContent/testimonies.json';
 const galleryImages =
   [
     {
-      path: '/websiteContent/image1.png',
+      path: '/websiteContent/image1.webp',
       alt: 'Bride with mother and sister getting ready',
     },
     {
-      path: '/websiteContent/image2.png',
+      path: '/websiteContent/image2.webp',
       alt: 'Wedding Ceremony with Bride and Groom',
     },
     {
-      path: '/websiteContent/image3.png',
+      path: '/websiteContent/gallery/ceremony-cathedral.webp',
+      alt: 'Wedding ceremony inside an ornate cathedral with guests watching',
+    },
+    {
+      path: '/websiteContent/image3.webp',
       alt: 'Bride and Groom under the Huppah at the ceremony',
     },
     {
-      path: '/websiteContent/image4.png',
+      path: '/websiteContent/image4.webp',
       alt: 'Bride and Groom Kissing at the ceremony',
     },
     {
-      path: '/websiteContent/image5.png',
+      path: '/websiteContent/gallery/ceremony-celebration.webp',
+      alt: 'Bride and groom celebrating with raised hands at the end of their ceremony',
+    },
+    {
+      path: '/websiteContent/image5.webp',
       alt: 'Bride and Groom exiting the ceremony with guests blowing bubbles',
     },
     {
-      path: '/websiteContent/image6.png',
+      path: '/websiteContent/gallery/couple-walk.webp',
+      alt: 'Bride and groom walking hand in hand along a garden path',
+    },
+    {
+      path: '/websiteContent/gallery/couple-estate.webp',
+      alt: 'Bride and groom kissing in front of a historic estate',
+    },
+    {
+      path: '/websiteContent/gallery/couple-garden.webp',
+      alt: 'Bride and groom facing each other in a lush garden',
+    },
+    {
+      path: '/websiteContent/image6.webp',
       alt: 'Reception room set up for the evening',
     },
     {
-      path: '/websiteContent/image7.png',
+      path: '/websiteContent/gallery/first-dance-dip.webp',
+      alt: 'Groom dipping the bride during their first dance on a checkered dance floor',
+    },
+    {
+      path: '/websiteContent/image7.webp',
       alt: 'Bride and groom on the chairs during the hora',
     },
     {
-      path: '/websiteContent/image8.png',
+      path: '/websiteContent/image8.webp',
       alt: 'Bride feeding a bridesmaid pizza on the dance floor',
     },
     {
-      path: '/websiteContent/image9.png',
+      path: '/websiteContent/image9.webp',
       alt: 'Guests dancing during the wedding reception',
     },
     {
-      path: '/websiteContent/image10.png',
+      path: '/websiteContent/image10.webp',
       alt: 'Bride and Groom with guests dancing in santa hats',
     },
     {
-      path: '/websiteContent/image11.png',
+      path: '/websiteContent/image11.webp',
       alt: 'Bride and groom exiting the reception with guests holding streamers',
     },
     {
-      path: '/websiteContent/image12.png',
+      path: '/websiteContent/image12.webp',
       alt: 'Bride and Groom kissing while crossing the street with wedding party',
     },
     {
-      path: '/websiteContent/image13.png',
+      path: '/websiteContent/image13.webp',
       alt: 'Bride and Groom kissing in a classic NYC Taxi Cab',
     },
   ];
@@ -135,7 +156,7 @@ function TestimonialCard({
             name
           }
         </p>
-        <p className="text-xs text-gold">
+        <p className="text-xs text-gold-ink">
           {
             title
           }
@@ -145,74 +166,7 @@ function TestimonialCard({
   );
 }
 
-function SubmitButton() {
-  const {
-    pending,
-  } =
-    useFormStatus();
-
-  return (
-    <button
-      type="submit"
-      disabled={
-        pending
-      }
-      className="w-full rounded-lg bg-stone-800 text-white py-4 px-6 text-lg font-medium
-        transition-all duration-300 ease-in-out
-        hover:bg-stone-700 hover:shadow-lg active:transform active:scale-[0.98]
-        focus:outline-hidden focus:ring-2 focus:ring-stone-500 focus:ring-offset-2
-        disabled:opacity-50 disabled:cursor-not-allowed"
-    >
-      {pending
-        ? 'Sending...'
-        : 'Send Message'}
-    </button>
-  );
-}
-
 export default function Home() {
-  const today =
-    new Date()
-      .toISOString()
-      .split(
-        'T'
-      )[0];
-
-  async function handleSubmit(
-    formData: FormData
-  ) {
-    try {
-      const result =
-        await handler(
-          formData
-        );
-      if (
-        result?.error
-      ) {
-        toast.error(
-          'Failed to send message. Please try again.'
-        );
-      } else {
-        toast.success(
-          'Message sent successfully!'
-        );
-        const form =
-          document.getElementById(
-            'contact-form'
-          ) as HTMLFormElement;
-        form?.reset();
-      }
-    } catch (error) {
-      console.error(
-        'Error submitting form:',
-        error
-      );
-      toast.error(
-        'Something went wrong. Please try again.'
-      );
-    }
-  }
-
   return (
     <div className="flex flex-col min-h-screen min-w-screen font-light">
       <header className="min-h-12 flex flex-row items-center justify-center md:justify-between sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-white/60 ">
@@ -280,7 +234,7 @@ export default function Home() {
       <main className="flex-1">
         <section className="relative min-h-[70vh]">
           <Image
-            src="/websiteContent/image11.png"
+            src="/websiteContent/image11.webp"
             alt="Grand exit for bride and groom surrounded by guests"
             fill
             className="object-cover"
@@ -288,11 +242,7 @@ export default function Home() {
           />
           <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-black/10 flex items-center justify-center">
             <div className="text-center text-white">
-              <h1 className="text-4xl md:text-6xl font-normal mb-3">
-                Elizabeth
-                Treimanis
-                Events
-              </h1>
+              <HeroTitle />
               <RainbowButton href="#contact">
                 Plan
                 Your
@@ -552,19 +502,13 @@ export default function Home() {
             Worked
             With
           </h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-center justify-items-center">
-            <Image
-              src="/websiteContent/social media.png"
-              alt="Collage of logos from venues where we have worked"
-              width={
-                400
-              }
-              height={
-                400
-              }
-              className="col-span-2 md:col-span-3 lg:col-span-4 w-full h-auto"
-            />
-          </div>
+          <Image
+            src="/websiteContent/venues-collage.webp"
+            alt="Collage of logos from venues where we have worked"
+            width={1280}
+            height={720}
+            className="w-full h-auto"
+          />
         </section>
         {/* GALLERY SECTION */}
         <section
@@ -708,135 +652,7 @@ export default function Home() {
               Touch
             </h2>
 
-            <form
-              id="contact-form"
-              action={
-                handleSubmit
-              }
-              className="space-y-8"
-            >
-              {/* Honeypot: hidden from users, visible to bots. */}
-              <input
-                type="text"
-                name="company"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="sr-only"
-              />
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="name"
-                    className="text-sm font-medium text-gray-900"
-                  >
-                    Name
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="email"
-                    className="text-sm font-medium text-gray-900"
-                  >
-                    Email
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors"
-                  />
-                </div>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                  <label
-                    htmlFor="eventType"
-                    className="text-sm font-medium text-gray-900"
-                  >
-                    Event
-                    Type
-                  </label>
-                  <select
-                    id="eventType"
-                    name="eventType"
-                    required
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors"
-                  >
-                    <option value="">
-                      Select
-                      event
-                      type
-                    </option>
-                    <option value="Wedding">
-                      Wedding
-                    </option>
-                    <option value="Elopement">
-                      Elopement
-                    </option>
-                    <option value="Corporate Event">
-                      Corporate
-                      Event
-                    </option>
-                    <option value="Baby Shower">
-                      Baby
-                      Shower
-                    </option>
-                    <option value="B'nai mitzvah">
-                      B&apos;nai
-                      mitzvah
-                    </option>
-                    <option value="Other">
-                      Other
-                    </option>
-                  </select>
-                </div>
-                <div className="space-y-2">
-                  <label
-                    htmlFor="eventDate"
-                    className="text-sm font-medium text-gray-900"
-                  >
-                    Event
-                    Date
-                  </label>
-                  <input
-                    type="date"
-                    id="eventDate"
-                    name="eventDate"
-                    min={
-                      today
-                    }
-                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors"
-                  />
-                </div>
-              </div>
-              <div className="space-y-2">
-                <label
-                  htmlFor="message"
-                  className="text-sm font-medium text-gray-900"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={
-                    4
-                  }
-                  className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-hidden focus:border-stone-500 transition-colors resize-none"
-                />
-              </div>
-              <SubmitButton />
-            </form>
+            <ContactForm />
           </div>
         </section>
       </main>

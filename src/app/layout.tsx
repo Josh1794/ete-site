@@ -5,14 +5,58 @@ import { Raleway } from 'next/font/google';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Analytics } from '@vercel/analytics/react';
 import { Toaster } from 'sonner';
+import { ConsoleGreeting } from './components/ConsoleGreeting';
 
+// Raleway is a variable font: leaving out `weight` loads one file that covers
+// every weight (100-900) instead of a separate file per weight.
 const raleway = Raleway({
   subsets: ['latin'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
   variable: '--font-raleway',
+  display: 'swap',
 });
 
+const SITE_URL = 'https://elizabethtreimanisevents.com';
+
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${SITE_URL}/#business`,
+  name: 'Elizabeth Treimanis Events',
+  description:
+    'Wedding planning and coordination: full-service planning, partial planning, month-of and day-of coordination.',
+  url: SITE_URL,
+  email: 'hello@elizabethtreimanisevents.com',
+  image: `${SITE_URL}/websiteContent/og-image.jpg`,
+  founder: {
+    '@type': 'Person',
+    name: 'Elizabeth Treimanis',
+  },
+  sameAs: [
+    'https://www.instagram.com/elizabethtreimanisevents',
+    'https://www.tiktok.com/@elizabethtreimanisevents',
+    'https://bsky.app/profile/elizabethtreimanisevents.com',
+    'https://www.zola.com/wedding-vendors/wedding-planners/elizabeth-treimanis-events',
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Wedding planning services',
+    itemListElement: [
+      'Full Service Planning',
+      'Partial Planning',
+      'Month-of Coordination',
+      'Day-of Coordination',
+    ].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: '/',
+  },
   title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
   description:
     'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
@@ -31,14 +75,28 @@ export const metadata: Metadata = {
   ],
 
   openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: 'Elizabeth Treimanis Events',
+    title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
+    description:
+      'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
+    locale: 'en_US',
     images: [
       {
-        url: 'https://elizabethtreimanisevents.com/websiteContent/image1.png',
-        height: 630,
+        url: '/websiteContent/og-image.jpg',
         width: 1200,
-        alt: 'Bride getting ready with mother and sister',
+        height: 630,
+        alt: 'Bride and groom making their grand exit through guests waving ribbon wands',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
+    description:
+      'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
+    images: ['/websiteContent/og-image.jpg'],
   },
 };
 
@@ -50,8 +108,15 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body className={`${raleway.className} font-raleway`}>
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
         {children}
         <Toaster position='top-center' richColors />
+        <ConsoleGreeting />
         <SpeedInsights />
         <Analytics />
       </body>

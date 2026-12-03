@@ -45,13 +45,6 @@ export const Carousel: React.FC<CarouselProps> = ({
     if (emblaApi) emblaApi.scrollNext();
   }, [emblaApi]);
 
-  const scrollTo = useCallback(
-    (index: number) => {
-      if (emblaApi) emblaApi.scrollTo(index);
-    },
-    [emblaApi]
-  );
-
   const onSelect = useCallback(() => {
     if (!emblaApi) return;
     setSelectedIndex(emblaApi.selectedScrollSnap());
@@ -78,7 +71,7 @@ export const Carousel: React.FC<CarouselProps> = ({
   useEffect(() => {
     if (!emblaApi) return;
 
-    onSelect();
+    // selectedIndex starts at 0, matching Embla's initial snap; events keep it in sync.
     emblaApi.on('select', onSelect);
     emblaApi.on('reInit', onSelect);
 
@@ -177,7 +170,7 @@ export const Carousel: React.FC<CarouselProps> = ({
       </div>
       {showDots && (
         <div className='flex justify-center mt-6'>
-          <span className='text-sm text-stone-500 tabular-nums'>
+          <span className='text-sm text-stone-600 tabular-nums'>
             {selectedIndex + 1} / {images.length}
           </span>
         </div>

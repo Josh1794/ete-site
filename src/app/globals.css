@@ -5,6 +5,8 @@
   --color-foreground: var(--foreground);
   --color-muted: #f1f5f9;
   --color-gold: #c9a96e;
+  /* Deeper gold for small text on white (5.2:1 contrast; #c9a96e is only 2.2:1). */
+  --color-gold-ink: #85683a;
   --animate-rainbow: rainbow 2s linear infinite;
 }
 

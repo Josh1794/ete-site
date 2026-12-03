@@ -1,49 +1,19 @@
 import type { MetadataRoute } from 'next';
 
+const SITE_URL = 'https://elizabethtreimanisevents.com';
+
+// The site is a single page; #section links are not separate pages to search engines.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://elizabethtreimanisevents.com',
+      url: SITE_URL,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
-      images: ['http://elizabethtreimanisevents.com/websiteContent/image1.png'],
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#about',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#services',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#venues',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.2,
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#gallery',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#socials',
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.6,
-    },
-    {
-      url: 'https://elizabethtreimanisevents.com/#contact',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
+      images: [
+        `${SITE_URL}/websiteContent/og-image.jpg`,
+        `${SITE_URL}/websiteContent/image11.webp`,
+      ],
     },
   ];
 }
