@@ -15,7 +15,7 @@ const raleway = Raleway({
   display: 'swap',
 });
 
-const SITE_URL = 'https://elizabethtreimanisevents.com';
+const SITE_URL = 'https://www.elizabethtreimanisevents.com';
 
 const businessJsonLd = {
   '@context': 'https://schema.org',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
   },
   title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
   description:
-    'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
+    'Calm, personal wedding planning and coordination, from full-service planning to day-of management, so you can enjoy every moment of your wedding.',
   publisher: 'Elizabeth Treimanis Events',
   creator: 'Joshua Grossman',
   keywords: [
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     siteName: 'Elizabeth Treimanis Events',
     title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
     description:
-      'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
+      'Calm, personal wedding planning and coordination, from full-service planning to day-of management, so you can enjoy every moment of your wedding.',
     locale: 'en_US',
     images: [
       {
@@ -95,7 +95,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Elizabeth Treimanis Events - Wedding Coordination and Planning',
     description:
-      'Expert wedding and event planning and coordinating services, creating unforgettable moments for your special day.',
+      'Calm, personal wedding planning and coordination, from full-service planning to day-of management, so you can enjoy every moment of your wedding.',
     images: ['/websiteContent/og-image.jpg'],
   },
 };

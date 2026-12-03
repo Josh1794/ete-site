@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: '/private/',
     },
-    sitemap: 'https://elizabethtreimanisevents.com/sitemap.xml',
+    sitemap: 'https://www.elizabethtreimanisevents.com/sitemap.xml',
   };
 }

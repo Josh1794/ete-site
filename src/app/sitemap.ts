@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = 'https://elizabethtreimanisevents.com';
+const SITE_URL = 'https://www.elizabethtreimanisevents.com';
 
 // The site is a single page; #section links are not separate pages to search engines.
 export default function sitemap(): MetadataRoute.Sitemap {
